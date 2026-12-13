@@ -1,37 +1,32 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OOOs（オーズ） | 作業療法実践の自己評価</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<header class="header"><div class="shell header-inner"><a class="brand" href="./index.html" aria-label="OOOs トップページ"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>OOOs<small>オーズ</small></a><nav class="nav" aria-label="メインナビゲーション"><a class="about-link" href="#info-title">OOOsについて</a><a class="nav-pill" href="./resources.html">配布資料</a></nav></div></header>
-<main class="shell">
-<section class="hero" aria-labelledby="welcome-title">
-<div class="hero-copy">
-<p class="full-name" lang="en"><span>Occupation-centered, Occupation-focused, and Occupation-based Practice</span><span>Self-assessment scale</span></p>
-<h1 id="welcome-title">ようこそ、<em>OOOs</em>へ。</h1>
-<p class="lead">作業療法実践を振り返り、次の学びにつなげる。<br>OOOs（オーズ）で、各得点と潜在ランクを確認できます。</p>
-<div class="actions"><a class="button button-secondary" href="./resources.html">実践ガイド・評価用紙などのダウンロード</a><a class="button button-primary" href="https://ooos-frontend.netlify.app/">OOOsをやってみる</a><p class="action-note">25項目の自己評価・潜在ランクの推定</p></div>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOOs（オーズ） | 作業療法実践の自己評価</title><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style.css"><style>
+.hero.hero-stroll{display:block;text-align:center;padding-block:42px 52px;max-width:730px;margin-inline:auto}
+.hero-stroll .scale-name{margin-bottom:15px}
+.hero-stroll .hero-logo{width:300px;max-width:75%;margin:0 auto 12px}
+.hero-stroll .full-name{max-width:none;margin:0 auto 8px;font-size:12px}
+.stroll{position:relative;width:100%;max-width:600px;margin:4px auto 0;line-height:0}
+.stroll picture,.stroll img{display:block;width:100%;height:auto}
+.stroll-toggle{position:absolute;right:0;top:3px;font-size:11px;line-height:1.4;min-height:32px;padding:5px 7px}
+.stroll-toggle[hidden]{display:none}
+.hero-stroll .actions{max-width:490px;margin:8px auto 0;gap:12px}
+.hero-stroll .action-note{max-width:none;margin-top:10px}
+@media(max-width:680px){.hero.hero-stroll{padding-block:30px 30px}.hero-stroll .hero-logo{width:246px}.hero-stroll .full-name{font-size:11px;margin-bottom:12px}.stroll{margin:0 auto 5px}.stroll-toggle{top:-4px;font-size:10px}.hero-stroll .actions{margin-top:8px;max-width:none;gap:10px}}
+</style></head><body><header class="header"><div class="shell header-inner"><a href="./index.html" class="brand" aria-label="OOOs トップページ"><img src="./assets/ooos-logo.webp" alt="OOOs" width="106" height="37"><span>オーズ</span></a><nav aria-label="メインナビゲーション"><a href="#info-title">OOOsについて</a><a href="./resources.html">配布資料</a></nav></div></header><main class="shell"><section class="hero hero-stroll" aria-label="OOOs（オーズ）作業療法実践の自己評価"><div class="hero-copy">
+<p class="scale-name">作業中心・作業焦点・作業基盤実践自己評価尺度</p>
+<img class="hero-logo" src="./assets/ooos-logo.webp" alt="OOOs（オーズ）" width="1000" height="345">
+<p class="full-name" lang="en">Occupation-centered, Occupation-focused, and Occupation-based Practice<br>Self-assessment scale</p>
+<div class="stroll" aria-label="オーズくんのアニメーション">
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/ooos-still.webp"><img id="stroll-image" src="./assets/ooos-stroll.gif" width="640" height="220" alt="オーズくんがゆっくり散歩し、手を振ったりお辞儀したりジャンプしたりしています。"></picture>
+  <button type="button" class="motion-toggle stroll-toggle" id="stroll-toggle" aria-pressed="false" hidden><span class="motion-icon" aria-hidden="true"></span><span id="stroll-label">動きを止める</span></button>
 </div>
-<div class="stage" id="stage">
-<div class="stage-top"><span class="stage-label">OOOs KUN</span><button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false"><span class="motion-dot" aria-hidden="true"></span><span id="motion-label">動きを止める</span></button></div>
-<div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div><div class="bubble b5"></div><div class="stage-floor"></div>
-<button type="button" class="actor rest" id="actor" aria-label="オーズくんと遊ぶ"><span class="actor-shadow"></span><span class="actor-body"><img class="active" data-pose="smile" src="./assets/ooos-smile.webp" alt=""><img data-pose="neutral" src="./assets/ooos-neutral.webp" alt=""><img data-pose="think" src="./assets/ooos-think.webp" alt=""><img data-pose="ponder" src="./assets/ooos-ponder.webp" alt=""></span><span class="spark" aria-hidden="true">✦</span></button>
-<div class="stage-status"><strong id="mascot-message">こんにちは！</strong><small>オーズくんをタップしてみてね</small></div>
-</div></section>
-<div class="domains" aria-label="3つの実践領域"><div class="domain"><i></i><b>OCP</b><span>作業中心実践</span></div><div class="domain"><i></i><b>OFP</b><span>作業焦点実践</span></div><div class="domain"><i></i><b>OBP</b><span>作業基盤実践</span></div></div>
-<section aria-labelledby="info-title" class="info">
+<div class="actions"><a class="button button-secondary" href="./resources.html">実践ガイド・評価用紙などのダウンロード</a><a class="button button-primary" href="https://ooos-frontend.netlify.app/">OOOsをやってみる</a></div><p class="action-note">25項目の自己評価と潜在ランクの推定</p>
+</div></section><section aria-labelledby="info-title" class="info">
 <h2 id="info-title">OOOsについて</h2>
 <details>
 <summary>OOOsとは？</summary>
 <div class="detail-body">
-<p>OOOsは、作業中心・作業焦点・作業基盤実践尺度（Occupation-centered, Occupation-focused, and Occupation-based Practice Self-assessment scale）のことです。</p>
+<p>OOOsは、作業中心・作業焦点・作業基盤実践自己評価尺度（Occupation-centered, Occupation-focused, and Occupation-based Practice Self-assessment scale）のことです。</p>
 <p>作業中心実践（Occupation-Centered Practice：OCP）、作業焦点実践（Occupation-Focused Practice：OFP）、作業基盤実践（Occupation-Based Practice：OBP）を行う知識やスキルがどのくらいかを調べるために作りました。</p>
 <p>この尺度におけるOCP・OFP・OBPの定義は以下のように考えています。</p>
 <ul>
@@ -39,7 +34,7 @@
 <li><strong>OFP：</strong>評価および介入の近位焦点が作業遂行・作業経験・参加に向いている状態です。</li>
 <li><strong>OBP：</strong>評価・介入において実際の意味ある作業への従事を主要手段とする実践です。</li>
 </ul>
-<p>またOOOsに応えて、潜在ランクの推定を行うことで、次にどのような知識やスキルを身に付けたらOCP・OFP・OBPが上手になるかがわかります。</p>
+<p>またOOOsに応えて、潜在ランクの推定を行うことで、次にどのような知識やスキルを身に付けたらOCP・OFP・OBPをより充実させるための手がかりになります。</p>
 <p>是非、試してみてください。</p>
 </div>
 </details>
@@ -55,8 +50,6 @@
 </div>
 </details>
 </section>
-</main><footer class="footer"><p>© 2026 河野 崇（Takashi Kono）<br><a href="mailto:onogoroman@gmail.com">onogoroman@gmail.com</a></p></footer>
-<div class="sidebar-mascot" id="side-mascot" aria-hidden="true" hidden><img src="./assets/ooos-smile.webp" alt=""></div>
-<script src="./mascot.js" defer></script>
-</body>
-</html>
+</main><footer class="footer shell"><div class="signature"><span>OOOs</span><small>© 2026 河野 崇（Takashi Kono）</small></div><a href="mailto:onogoroman@gmail.com">お問い合わせ</a></footer><script>
+(()=>{const img=document.getElementById('stroll-image'),button=document.getElementById('stroll-toggle'),label=document.getElementById('stroll-label'),source=img.parentElement.querySelector('source'),preference=window.matchMedia('(prefers-reduced-motion: reduce)');let paused=preference.matches;const render=()=>{source.media='not all';img.src=paused?'./assets/ooos-still.webp':'./assets/ooos-stroll.gif';button.setAttribute('aria-pressed',String(paused));label.textContent=paused?'動きを再開する':'動きを止める';};button.hidden=false;button.addEventListener('click',()=>{paused=!paused;render();});if(preference.addEventListener)preference.addEventListener('change',e=>{paused=e.matches;render();});render();})();
+</script></body></html>
